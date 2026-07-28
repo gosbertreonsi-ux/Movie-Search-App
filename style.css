@@ -1,0 +1,282 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: 
+    linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(80,0,0,.6)
+    ),
+    url(leoMovie.png);
+
+    background-size: cover;
+    background-attachment: fixed;
+
+    transition: background 1s ease,
+                color 1s ease;
+                
+}
+
+body.cinematic{
+
+    background: radial-gradient(circle at center,rgba(120,0,0,.9) 0%,rgba(40,0,0,.95) 35%,#000 100%);
+}
+
+.app{
+    width: 100%;
+    max-width: 1000px;
+}
+
+h1{
+    text-align: center;
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    transition: 3s;
+}
+
+#p{
+    text-align: center;
+    color: rgb(208, 171, 171);
+    font-size: 1.5rem;
+    margin-bottom: 50px;
+    animation: moveOn 10s linear infinite;
+}
+
+#p::after{
+    content: "";
+}
+
+@keyframes moveOn{
+    0%{
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    20%{
+        opacity: 0;
+    }
+
+    50%{
+        opacity: 1;
+    }
+    
+    60%{
+        opacity: 1;
+    }
+   
+
+    80%{
+        opacity: 0;
+    }    
+
+    100%{
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+
+}
+
+.inputs{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#movieInput{
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+#movieInput:focus{
+    outline: none;
+    transform: scale(1.01);
+    transition: .3s;
+}
+
+#searchBtn{
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#searchBtn:hover{
+    transform: translateY(-2px);
+}
+
+#searchBtn:active{
+    transform: scale(.97);
+}
+
+#movieContainer{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+}
+
+.card{
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+    height: 300px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    opacity: .5;
+    margin: 7px;
+    animation: move 53s  linear infinite;
+}
+
+@keyframes move{
+    0%{
+        opacity: 0;
+    }
+
+    15%{
+        opacity: 0.25;
+    }
+
+    25%{
+        opacity: 0.5;
+    }
+
+    50%{
+        opacity: 0.75;
+    }
+
+    65%{
+        opacity: 0.5;
+    }
+
+    75%{
+        opacity: 0.25;
+    }
+
+    100%{
+        opacity: 0;
+    }
+}
+
+@keyframes move{
+    0%{
+        transform: translateX(0%);        
+    }
+
+    25%{
+        transform: translateX(10%);        
+    }
+
+
+    75%{
+        transform: translateX(-10%);
+    }
+
+    100%{
+        transform: translateX(0%);
+    }
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    transform: scale(1.07);
+    opacity: 1;
+    
+}
+
+.card img{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.card h3{
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.card p{
+    padding: 0 10px 15px;
+}
+
+.loader{
+    width:50px;
+    height:50px;
+    border:5px solid #ddd;
+    border-top:5px solid white;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+.modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index:1000;
+    overflow: auto;
+    padding: 30px 0;
+}
+
+.hidden{
+    display: none;
+}
+
+.modal-content{
+    background: #111;
+    color: white;
+    width: 80%;
+    max-width: 700px;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255,0,0,.4);
+}
+
+.modal-content h2{
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.modal-content img{
+    border-radius: 10px;
+    border-bottom: 15px;
+}
+
+#closeBtn{
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 32px;
+    cursor: pointer;
+    color: white;
+    z-index: 1001;
+}
