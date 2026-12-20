@@ -13,11 +13,16 @@ searchBtn.addEventListener("click",()=>{
     movieInput.value="";
 });
 
-const apikey = "85e43ea3";
+let apikey = "";
+function getApiKey() {
+    if (!apikey) apikey = (prompt("Enter your own OMDb API key (used for this page session only)") || "").trim();
+    return apikey;
+}
 
 async function searchMovie(movie){
 
-    const url = `https://www.omdbapi.com/?s=${movie}&apikey=${apikey}`;
+    if (!getApiKey()) return;
+    const url = "https://www.omdbapi.com/?" + new URLSearchParams({ s: movie, apikey });
 
     movieContainer.innerHTML = `
     <div class ="loader"></div>
@@ -34,7 +39,7 @@ async function searchMovie(movie){
     document.body.classList.add("cinematic");
     displayMovies(data.Search);
 
-    console.log(data);
+
 
 }
 
@@ -69,7 +74,8 @@ movieInput.addEventListener("keydown",e=>{
 
 async function openMovie(id){
 
-    const url = `https://www.omdbapi.com/?apikey=${apikey}&i=${id}`; 
+    if (!getApiKey()) return;
+    const url = "https://www.omdbapi.com/?" + new URLSearchParams({ apikey, i: id }); 
     
     const response = await fetch(url);
     const data = await response.json();
