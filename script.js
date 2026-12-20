@@ -43,22 +43,30 @@ async function searchMovie(movie){
 
 }
 
+function posterImage(value, width) {
+    const img = document.createElement("img");
+    img.width = width;
+    img.alt = "Movie poster";
+    try {
+        const url = new URL(value);
+        if (url.protocol === "https:") img.src = url.href;
+    } catch { /* unavailable poster */ }
+    return img;
+}
+
 function displayMovies(movies){
-    movieContainer.innerHTML="";
-
-    movies.forEach(movie=>{
-
-        movieContainer.innerHTML+=`
-        <div class="card" onclick="openMovie('${movie.imdbID}')">
-           <h3>${movie.Title}</h3>
-
-           <p>${movie.Year}</p>
-           <img src="${movie.Poster}" width="100">
-
-        </div>   
-        
-        `;
-    });
+    movieContainer.replaceChildren();
+    for (const movie of Array.isArray(movies) ? movies : []) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const title = document.createElement("h3");
+        title.textContent = movie.Title;
+        const year = document.createElement("p");
+        year.textContent = movie.Year;
+        card.append(title, year, posterImage(movie.Poster, 100));
+        card.addEventListener("click", () => openMovie(movie.imdbID));
+        movieContainer.append(card);
+    }
 }
 
 
@@ -74,7 +82,7 @@ movieInput.addEventListener("keydown",e=>{
 
 async function openMovie(id){
 
-    if (!getApiKey()) return;
+    if (typeof id !== "string" || !/^tt\d+$/.test(id) || !getApiKey()) return;
     const url = "https://www.omdbapi.com/?" + new URLSearchParams({ apikey, i: id }); 
     
     const response = await fetch(url);
@@ -88,14 +96,18 @@ function showModal(movie){
     const modal = document.querySelector("#modal");
     const modalBody = document.querySelector("#modalBody");
 
-    modalBody.innerHTML = `
-       <h2>${movie.Title}</h2>
-       <img src="${movie.Poster}" width="100%">
-       <p><b>Year:</b> ${movie.Year}</p>
-       <p><b>Genre:</b> ${movie.Genre}</p>
-       <p><b>Actors:</b> ${movie.Actors}</p>
-       <p><b>Plot:</b> ${movie.Plot}</p>
-       `;
+    const title = document.createElement("h2");
+    title.textContent = movie.Title;
+    const image = posterImage(movie.Poster, 100);
+    image.style.width = "100%";
+    modalBody.replaceChildren(title, image);
+    for (const field of ["Year", "Genre", "Actors", "Plot"]) {
+        const line = document.createElement("p");
+        const label = document.createElement("b");
+        label.textContent = field + ": ";
+        line.append(label, document.createTextNode(String(movie[field] ?? "")));
+        modalBody.append(line);
+    }
 
        modal.classList.remove("hidden");
 }
